@@ -3,12 +3,13 @@
 // - 문장부호: "~니다"로 끝나는 문장은 마침표를 찍고, 명사로 끝나는 불릿(구축, 생성 등)은 찍지 않는다.
 //   마침표 없이 이어지는 문장은 "\n"으로 줄을 나눈다(화면에서 줄바꿈으로 보인다).
 // - **굵게**로 감싼 부분은 화면에서 강조된다(글자는 바꾸지 않고 표시만 한다).
+// - claim의 pagePath는 그 항목만 다루는 문제 해결 글이 있을 때만 단다. 개요로 가는 입구는 프로젝트 제목 링크 하나다.
 // - 근거 링크는 아직 달지 않는다. 필요해지면 Claim에 evidence를 추가한다.
 import type { PagePath } from "./portfolio";
 
 export type Claim = {
   text: string;
-  /** 상세 페이지가 있으면 "자세히 보기"로 이어진다. */
+  /** 이 항목만 다루는 문제 해결 글이 있으면 "자세히 보기"로 이어진다. */
   pagePath?: PagePath;
 };
 
@@ -82,15 +83,12 @@ export const INTERNSHIPS: readonly Project[] = [
       },
       {
         text: "관리자 화면별로 중복 구현된 이미지 선택 로직을 **공통 훅으로 통합**하여 축종·제품·백신 화면에서 재사용하도록 구성하고, 표시용 컴포넌트 16개를 생성",
-        pagePath: "/portfolio/cavac",
       },
       {
         text: "팀원 PR 84건 중 62건의 코드 리뷰에 참여, **관리자 영역 테스트 186개 작성** 및 배포 후 **화면 테스트 116개 추가**를 통해 검증 범위 확대\n현장 방문 QA 17건 중 담당 영역(관리자 화면) 3건 처리(항원 고정, 미리보기 가로·세로 전환, 앱 종료)",
-        pagePath: "/portfolio/cavac",
       },
       {
         text: "Figma 라이브러리를 코드 폴더 구조(Common/Vaccine/Card/Admin)와 같은 4개 섹션으로 재구성, **색상 변수 87 → 68개로 정리**하고 폴더별 접두어로 통일\n클라이언트와 지속적으로 디자인 요구사항을 조율하며 **총 22건의 피드백을 반영**",
-        pagePath: "/portfolio/cavac",
       },
     ],
   },
@@ -122,7 +120,6 @@ export const PROJECTS: readonly Project[] = [
     claims: [
       {
         text: "팀원 간 코드 작성 기준과 협업 방식의 일관성을 확보하기 위해 **ESLint·Prettier·Husky 및 이슈·PR 템플릿을 구성**, **Storybook 기반 컴포넌트 개발 환경 구축**",
-        pagePath: "/portfolio/reboot",
       },
       {
         text: "모임 상세 페이지의 초기 렌더에 필요한 **4개 API를 서버에서 Prefetch**하고, HydrationBoundary를 통해 서버의 데이터 상태를 클라이언트에 전달\n섹션별 ErrorBoundary 및 Suspense를 적용하여 참가자·리뷰·관련 모임 API **장애가 페이지 전체로 전파되지 않도록 설계**",
@@ -162,7 +159,6 @@ export const PROJECTS: readonly Project[] = [
     claims: [
       {
         text: "**좌석 병합·구역별 금액 계산·최대 4석 선택 훅 개발** 및 대기 화면·스케줄 ID 로드 오류 등 QA 이슈 해결",
-        pagePath: "/portfolio/nextframe",
       },
       {
         text: "파일마다 흩어진 fetch 호출을 제네릭 + 인증 옵션 + **상태코드→에러 타입 매핑 구조로 통합**",
@@ -174,7 +170,6 @@ export const PROJECTS: readonly Project[] = [
       },
       {
         text: "리뷰 API 실패 시, 공연 상세 페이지 전체가 에러 화면으로 바뀌던 문제 → 쿼리를 라우트 ErrorBoundary에 위임하지 않고, **섹션 내부에서 분기 렌더(loading/error/empty)하도록 격리**",
-        pagePath: "/portfolio/nextframe/review-isolation",
       },
     ],
   },

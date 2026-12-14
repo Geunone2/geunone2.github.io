@@ -620,18 +620,28 @@ a.nav-item:hover {
   font-weight: 700;
 }
 
-/* 글 끝과 링크 사이 간격. 줄이 넘어가면 간격이 줄 끝에 걸려서 다음 줄이 들여써지지 않는다. */
-.claim-gap {
-  white-space: pre-wrap;
-}
-
+/* "자세히 보기"는 항목마다 같은 자리에 둔다: 넓은 화면은 항목 오른쪽 위, 좁은 화면은 글 아래. */
 .claim-more {
   display: inline-flex;
   align-items: center;
+  margin-top: 0.3rem;
   color: var(--ink-3);
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .claim.has-more {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .claim-more {
+    margin-top: 0;
+  }
 }
 
 .claim-more:hover {
@@ -822,6 +832,10 @@ a.nav-item:hover {
   .section-link,
   .entry-title-link .icon {
     display: none !important;
+  }
+
+  .claim.has-more {
+    display: block;
   }
 
   .shell {

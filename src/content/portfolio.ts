@@ -52,6 +52,17 @@ const sources = import.meta.glob<string>("./portfolio/**/*.md", {
 });
 const loaders = new Map(Object.entries(sources).map(([key, load]) => [toPath(key), load]));
 
+/** 페이지 제목. 개요는 프로젝트 이름, 문제 해결 글은 portfolio 목록의 제목이다. */
+export function pageTitle(path: string): string | undefined {
+  for (const project of PORTFOLIO) {
+    if (project.overview === path) return project.name;
+    const pages: readonly { path: string; title: string }[] = project.pages;
+    const page = pages.find((item) => item.path === path);
+    if (page) return page.title;
+  }
+  return undefined;
+}
+
 export function hasPage(path: string): boolean {
   return loaders.has(path);
 }

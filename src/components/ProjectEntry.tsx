@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { hasPage } from "../content/portfolio";
+import { hasPage, pageTitle } from "../content/portfolio";
 import type { Project } from "../content/site";
 import Emphasis from "./Emphasis";
 import { ChevronRightIcon } from "./Icons";
@@ -31,22 +31,22 @@ export default function ProjectEntry({ project }: { project: Project }) {
       </p>
 
       <ul className="claims">
-        {project.claims.map((claim) => (
-          <li className="claim" key={claim.text}>
-            <p className="claim-text">
-              <Emphasis text={claim.text} />
-              {claim.pagePath && hasPage(claim.pagePath) && (
-                <>
-                  <span className="claim-gap">{"  "}</span>
-                  <Link className="claim-more" to={claim.pagePath}>
-                    자세히 보기
-                    <ChevronRightIcon />
-                  </Link>
-                </>
+        {project.claims.map((claim) => {
+          const more = claim.pagePath && hasPage(claim.pagePath) ? claim.pagePath : undefined;
+          return (
+            <li className={more ? "claim has-more" : "claim"} key={claim.text}>
+              <p className="claim-text">
+                <Emphasis text={claim.text} />
+              </p>
+              {more && (
+                <Link className="claim-more" to={more} aria-label={`자세히 보기: ${pageTitle(more)}`}>
+                  자세히 보기
+                  <ChevronRightIcon />
+                </Link>
               )}
-            </p>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </article>
   );
